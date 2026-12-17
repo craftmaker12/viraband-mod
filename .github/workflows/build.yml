@@ -13,12 +13,13 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
 
-    - name: Unzip Mod Source
+    - name: Unzip and Fix Loom Version
       run: |
         unzip -o viraband-mod.zip
         if [ -d "viraband-mod" ]; then
           cp -r viraband-mod/* .
         fi
+        sed -i 's/1.5-SNAPSHOT/1.7-SNAPSHOT/g' build.gradle
 
     - name: Set up JDK 17
       uses: actions/setup-java@v4
@@ -29,7 +30,7 @@ jobs:
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@v4
       with:
-        gradle-version: '8.4'
+        gradle-version: '8.8'
 
     - name: Build Mod JAR
       run: gradle build
@@ -39,5 +40,3 @@ jobs:
       with:
         name: Viraband-Mod-1.20.1
         path: build/libs/*.jar
-
-

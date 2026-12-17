@@ -17,11 +17,25 @@ jobs:
       run: |
         unzip -o viraband-mod.zip
         if [ -d "viraband-mod" ]; then cp -r viraband-mod/* .; fi
+        rm -rf viraband-mod
         mkdir -p src/main/resources/assets/viraband/geo src/main/resources/assets/viraband/animations src/main/java/com/red/viraband/client
+
+        cat << 'EOF' > settings.gradle
+        pluginManagement {
+            repositories {
+                maven {
+                    name = 'Fabric'
+                    url = 'https://maven.fabricmc.net/'
+                }
+                mavenCentral()
+                gradlePluginPortal()
+            }
+        }
+        EOF
 
         cat << 'EOF' > build.gradle
         plugins {
-            id 'fabric-loom' version '1.11.8'
+            id 'fabric-loom' version '1.12-SNAPSHOT'
             id 'maven-publish'
         }
         version = project.mod_version
